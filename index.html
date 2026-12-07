@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nagarjuna H S | QA Manager</title>
+<meta name="description" content="Nagarjuna H S — QA Manager with 13+ years in software quality: networking, cloud & IoT quality, AI-driven test automation and release leadership.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --sunk:#efeee9; --ink:#16181d; --ink2:#4a505c; --muted:#858b96; --line:#dedcd5;
+  --pass:#1f8a4c; --passbg:#e3f3e9; --run:#c27c0e; --runbg:#fbf0dc; --info:#2f5bd3; --infobg:#e6ecfb;
+  --code:#121418; --codeink:#d9dde4;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1114; --panel:#16191e; --sunk:#1c2026; --ink:#e9ebef; --ink2:#aab0bb; --muted:#7b828e; --line:#2a2f37;
+  --pass:#3fbf73; --passbg:#173224; --run:#e0a63a; --runbg:#352a14; --info:#7d9cf0; --infobg:#1b2440; --code:#0a0c0f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+button{font:inherit;color:inherit}
+
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;gap:14px;height:58px}
+.repo{font-family:"IBM Plex Mono",monospace;font-size:14px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.repo b{font-weight:600}
+.repo .sl{color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:20px;white-space:nowrap}
+.b-pass{background:var(--passbg);color:var(--pass)} .b-run{background:var(--runbg);color:var(--run)} .b-info{background:var(--infobg);color:var(--info)}
+.b-run::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.spacer{flex:1}
+.toplinks{display:flex;gap:4px;font-family:"IBM Plex Mono",monospace;font-size:13px}
+.toplinks a{padding:6px 10px;border-radius:8px;color:var(--ink2)}
+.toplinks a:hover{background:var(--sunk);color:var(--ink)}
+.ib{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--panel);display:grid;place-items:center;cursor:pointer}
+
+.hero{padding:64px 0 36px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
+.kicker span{color:var(--pass)}
+h1{font-size:clamp(40px,5.6vw,64px);line-height:1.04;letter-spacing:-.03em;margin:14px 0 16px;font-weight:700}
+h1 em{font-style:normal;color:var(--pass)}
+.lead{font-size:18px;color:var(--ink2);max-width:520px}
+.cta{display:flex;gap:10px;margin:26px 0 18px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:15px;cursor:pointer}
+.btn.pri{background:var(--pass);border-color:var(--pass);color:#fff}
+.btn:hover{filter:brightness(1.05)}
+.meta{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--ink2)}
+.meta a:hover{color:var(--ink);text-decoration:underline}
+
+.console{background:var(--code);border-radius:14px;overflow:hidden;box-shadow:0 20px 50px -24px rgba(0,0,0,.45);border:1px solid #23272e}
+.chead{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #23272e;font-family:"IBM Plex Mono",monospace;font-size:12px;color:#8a919c}
+.chead i{width:10px;height:10px;border-radius:50%;background:#3a3f48}
+.chead .t{margin-left:6px}
+.cbody{padding:16px 18px;font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.85;color:var(--codeink);height:330px;overflow:hidden}
+.cbody .g{color:#4fd185}.cbody .y{color:#f0b84a}.cbody .c{color:#7cc7f5}.cbody .m{color:#6c7380}
+.cursor{display:inline-block;width:8px;height:15px;background:#4fd185;vertical-align:-2px;animation:blink 1s infinite}
+
+.pipe{margin:8px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.pipe h3{font-size:13px;font-family:"IBM Plex Mono",monospace;color:var(--muted);font-weight:500;margin-bottom:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.stages{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.stage{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;padding:0 4px}
+.stage::before{content:"";position:absolute;top:17px;left:-50%;width:100%;height:2px;background:var(--line);z-index:0;transition:background .3s}
+.stage:first-child::before{display:none}
+.stage.done::before{background:var(--pass)}
+.dot{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--panel);display:grid;place-items:center;z-index:1;font-size:15px;color:var(--muted);transition:all .3s}
+.stage.done .dot{background:var(--pass);border-color:var(--pass);color:#fff}
+.stage.active .dot{border-color:var(--run);color:var(--run)}
+.stage b{font-size:13.5px;margin-top:8px}
+.stage small{font-size:12px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+
+section{padding:84px 0 20px}
+.sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.step{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--pass);border:1px solid var(--pass);border-radius:6px;padding:1px 8px}
+h2{font-size:clamp(26px,3.4vw,34px);letter-spacing:-.02em;line-height:1.2}
+.desc{color:var(--ink2);max-width:640px;margin-bottom:28px}
+
+.report{display:grid;grid-template-columns:260px 1fr;gap:22px}
+.ring{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring svg{width:150px;height:150px}
+.ring .lbl{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.kpi .n{font-size:32px;font-weight:700;letter-spacing:-.02em}
+.kpi .n small{font-size:16px;color:var(--muted);font-weight:500}
+.kpi .l{font-size:13.5px;color:var(--ink2)}
+.about{grid-column:1/-1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;color:var(--ink2)}
+.about p+p{margin-top:10px}
+.about b{color:var(--ink)}
+
+.table{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:90px 1.4fr 1.3fr 170px 110px;gap:14px;align-items:center;padding:14px 20px;border-top:1px solid var(--line);cursor:pointer}
+.row:first-child{border-top:0}
+.row.head{cursor:default;background:var(--sunk);font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.row:not(.head):hover{background:var(--sunk)}
+.tagv{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600}
+.row .r{font-weight:600}
+.row .co{color:var(--ink2)}
+.row .d{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted)}
+.detail{display:none;padding:0 20px 18px 124px;color:var(--ink2);font-size:14.5px}
+.detail.on{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-family:"IBM Plex Mono",monospace;font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:6px;color:var(--ink2);background:var(--bg)}
+
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;font-family:"IBM Plex Mono",monospace;font-size:13px}
+.filters button{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;color:var(--ink2);font-family:inherit}
+.filters button.on{border-color:var(--ink);color:var(--ink);background:var(--sunk)}
+.suite{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.suite.hide{display:none}
+.shead{display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;padding:16px 20px;cursor:pointer}
+.shead:hover{background:var(--sunk)}
+.chev{font-family:"IBM Plex Mono",monospace;color:var(--muted);transition:transform .2s;font-size:20px}
+.suite.open .chev{transform:rotate(90deg)}
+.shead h3{font-size:16.5px}
+.shead p{font-size:14px;color:var(--ink2)}
+.dur{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.sbody{display:none;border-top:1px solid var(--line);padding:6px 20px 18px 48px}
+.suite.open .sbody{display:block}
+.case{display:grid;grid-template-columns:22px 70px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.case:last-child{border-bottom:0}
+.case .ok{color:var(--pass);font-weight:700}
+.case .k{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);padding-top:2px}
+.case ul{padding-left:16px;color:var(--ink2)}
+.case div{color:var(--ink2)}
+
+.cov{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.box h4{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);font-weight:500;margin-bottom:12px}
+.cl{display:grid;grid-template-columns:1fr 150px 76px;gap:12px;align-items:center;padding:8px 0;font-size:14.5px;border-bottom:1px solid var(--line)}
+.cl:last-child{border-bottom:0}
+.track{height:8px;background:var(--sunk);border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--pass);transition:width 1.1s ease}
+.cl em{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);text-align:right}
+.deps{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.9;color:var(--ink2);background:var(--sunk);border-radius:10px;padding:14px 16px;overflow-x:auto}
+.deps .k{color:var(--info)} .deps .v{color:var(--pass)}
+
+.arts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.art{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.art .ic{width:40px;height:40px;border-radius:9px;background:var(--sunk);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;color:var(--ink2);flex:none}
+.art b{display:block;font-size:14.5px}
+.art span{font-size:12.5px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+
+.gates{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gate{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.gate b{display:flex;gap:8px;align-items:center;font-size:15px}
+.gate b::before{content:"✓";width:20px;height:20px;border-radius:50%;background:var(--pass);color:#fff;font-size:12px;display:grid;place-items:center;flex:none}
+.gate p{font-size:14px;color:var(--ink2);margin-top:6px}
+
+.deploy{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px}
+.links2 a,.links2 div{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;font-size:14.5px}
+.links2 span:last-child{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:12.5px;text-align:right}
+form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:10px}
+form label{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+input,textarea{font:inherit;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+footer{margin-top:70px;border-top:1px solid var(--line);padding:24px 0;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:920px){
+  .hero,.cov,.deploy{grid-template-columns:1fr}
+  .report{grid-template-columns:1fr}
+  .toplinks{display:none}
+  .row{grid-template-columns:70px 1fr 100px}.row .co,.row .d{display:none}
+  .row.head span:nth-child(3),.row.head span:nth-child(4){display:none}
+  .detail{padding-left:20px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .kpis,.arts,.gates{grid-template-columns:1fr}
+  .stage small{display:none}.stage b{font-size:11.5px}
+  .shead{grid-template-columns:auto 1fr}.shead .dur,.shead .badge{display:none}
+  .sbody{padding-left:20px}.case{grid-template-columns:20px 1fr}.case .k{grid-column:2}.case>div,.case>ul{grid-column:2}
+  .cl{grid-template-columns:1fr 90px}.cl em{display:none}
+  .repo .sl{display:none}
+  .cbody{font-size:11.5px;height:300px}
+  .links2 a,.links2 div{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap topin">
+  <a href="#run" class="repo"><span class="sl">nagarjuna-hs /</span><b>portfolio</b> <span class="badge b-pass">● passing</span></a>
+  <span class="spacer"></span>
+  <nav class="toplinks">
+    <a href="#summary">summary</a><a href="#releases">releases</a><a href="#reports">reports</a><a href="#coverage">coverage</a><a href="#deploy">contact</a>
+  </nav>
+  <button class="ib" id="theme" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+
+<main id="run">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker">run #13 · branch <span>main</span> · Bengaluru, IN</div>
+      <h1>Nagarjuna H S<br>ships releases<br>that <em>pass.</em></h1>
+      <p class="lead">QA Manager with 13+ years in software quality. I lead QA for cloud networking and IoT platforms, combining risk-based test strategy, solid automation and AI that's always checked by people.</p>
+      <div class="cta">
+        <a href="#reports" class="btn pri">View test reports</a>
+        <a href="resume.pdf" class="btn" target="_blank" rel="noopener">Download resume.pdf</a>
+      </div>
+      <div class="meta">
+        <a href="https://www.linkedin.com/in/nagarjuna-hs/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/Nagarjunahs1992" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="mailto:nagarjunahs1992@gmail.com">Email ↗</a>
+      </div>
+    </div>
+    <div class="console" aria-label="Pipeline log">
+      <div class="chead"><i></i><i></i><i></i><span class="t">pipeline.log</span></div>
+      <div class="cbody" id="log"></div>
+    </div>
+  </div>
+
+  <div class="pipe">
+    <h3><span>pipeline · career-to-date</span><span id="pipestatus"><span class="badge b-run">running</span></span></h3>
+    <div class="stages" id="stages">
+      <a class="stage" href="#summary"><span class="dot">1</span><b>Checkout</b><small>profile</small></a>
+      <a class="stage" href="#releases"><span class="dot">2</span><b>Build</b><small>experience</small></a>
+      <a class="stage" href="#reports"><span class="dot">3</span><b>Test</b><small>case studies</small></a>
+      <a class="stage" href="#coverage"><span class="dot">4</span><b>Scan</b><small>skills</small></a>
+      <a class="stage" href="#deploy"><span class="dot">5</span><b>Deploy</b><small>contact</small></a>
+    </div>
+  </div>
+</div>
+
+<section id="summary"><div class="wrap">
+  <div class="sh"><span class="step">01 · checkout</span><h2>Run summary</h2></div>
+  <p class="desc">The short version, the way I'd want any test report to read.</p>
+  <div class="report">
+    <div class="ring">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--sunk)" stroke-width="12"/>
+        <circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="var(--pass)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1.4s ease"/>
+        <text x="60" y="58" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif" font-weight="700" font-size="26" fill="var(--ink)">13+</text>
+        <text x="60" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">years green</text></svg>
+      <div class="lbl">9 roles · 0 skipped</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="n">13<small>+ yrs</small></div><div class="l">in QA and IT, from manual testing to QA management</div></div>
+      <div class="kpi"><div class="n">9<small> orgs</small></div><div class="l">product companies, services and client engagements</div></div>
+      <div class="kpi"><div class="n">4<small> certs</small></div><div class="l">ISTQB CTAL-TM, CTFL, CSM, ISO 27001 auditor</div></div>
+      <div class="about">
+        <p><b>Now:</b> leading Cloud and Embedded QA for a cloud-managed networking and IoT platform. I own test strategy, quality metrics and the go/no-go call on every release.</p>
+        <p><b>Path:</b> manual testing → API and security testing → automation → SDET lead → QA manager. Each step added a layer I still use daily.</p>
+        <p><b>Focus:</b> putting AI into everyday QA so it's fast <i>and</i> trustworthy. AI drafts the tests; people review them before they count.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="releases"><div class="wrap">
+  <div class="sh"><span class="step">02 · build</span><h2>Release history</h2></div>
+  <p class="desc">Every role is a release. Click a row for the changelog.</p>
+  <div class="table" id="rel"></div>
+</div></section>
+
+<section id="reports"><div class="wrap">
+  <div class="sh"><span class="step">03 · test</span><h2>Test reports</h2></div>
+  <p class="desc">Case studies from real work, anonymised. No employer or client data is included. Open a suite to see the problem, what I did and the result.</p>
+  <div class="filters" id="filters">
+    <button class="on" data-f="all">all</button><button data-f="ai">ai-in-qa</button><button data-f="auto">automation</button><button data-f="sec">network-security</button><button data-f="lead">leadership</button>
+  </div>
+  <div id="suites"></div>
+</div></section>
+
+<section id="coverage"><div class="wrap">
+  <div class="sh"><span class="step">04 · scan</span><h2>Coverage report</h2></div>
+  <p class="desc">Where my skills are deepest, plus the tools I work with.</p>
+  <div class="cov">
+    <div class="box"><h4>skills/ · coverage by area</h4><div id="covlist"></div></div>
+    <div class="box"><h4>dependencies.json</h4><div class="deps" id="deps"></div></div>
+  </div>
+</div></section>
+
+<section id="artifacts"><div class="wrap">
+  <div class="sh"><span class="step">artifacts</span><h2>Certifications & education</h2></div>
+  <p class="desc">Build artifacts kept from the pipeline.</p>
+  <div class="arts">
+    <div class="art"><span class="ic">TM</span><div><b>ISTQB Advanced Level – Test Manager</b><span>CTAL-TM · ISTQB · 2024</span></div></div>
+    <div class="art"><span class="ic">FL</span><div><b>ISTQB Foundation Level</b><span>CTFL · ISTQB · 2024</span></div></div>
+    <div class="art"><span class="ic">CSM</span><div><b>Certified ScrumMaster</b><span>Scrum Alliance · 2022</span></div></div>
+    <div class="art"><span class="ic">ISO</span><div><b>ISO/IEC 27001:2013 ISMS Internal Auditor</b><span>2020</span></div></div>
+    <div class="art"><span class="ic">MCA</span><div><b>Master of Computer Applications</b><span>The Global Open University, Nagaland · 2013–2016</span></div></div>
+    <div class="art"><span class="ic">BCA</span><div><b>Bachelor of Computer Applications</b><span>Vivekananda Degree College, Bengaluru · 2010–2013</span></div></div>
+  </div>
+</div></section>
+
+<section id="gates"><div class="wrap">
+  <div class="sh"><span class="step">quality gates</span><h2>How I work</h2></div>
+  <p class="desc">The checks I apply to my own work before anything ships.</p>
+  <div class="gates">
+    <div class="gate"><b>Risk before coverage</b><p>Test where failure hurts most: customers, security and data. Coverage numbers come second.</p></div>
+    <div class="gate"><b>Hands-on management</b><p>I still read logs, trace flows and review scripts. It keeps decisions grounded.</p></div>
+    <div class="gate"><b>AI, verified</b><p>AI drafts and triages. A person reviews every output before it counts.</p></div>
+    <div class="gate"><b>Tools the team can run</b><p>Automation and runners anyone can use, with reports anyone can read.</p></div>
+    <div class="gate"><b>Plain-language reporting</b><p>Status and release notes that product and engineering can act on.</p></div>
+    <div class="gate"><b>Keep learning</b><p>From manual testing to networking and AI, I learn what the product needs next.</p></div>
+  </div>
+</div></section>
+
+<section id="deploy"><div class="wrap">
+  <div class="sh"><span class="step">05 · deploy</span><h2>Open a conversation</h2></div>
+  <p class="desc">Happy to talk about QA leadership, AI in testing or network product quality.</p>
+  <div class="deploy">
+    <div class="links2">
+      <a href="mailto:nagarjunahs1992@gmail.com"><span>Email</span><span>nagarjunahs1992@gmail.com</span></a>
+      <a href="https://www.linkedin.com/in/nagarjuna-hs/" target="_blank" rel="noopener"><span>LinkedIn</span><span>in/nagarjuna-hs ↗</span></a>
+      <a href="https://github.com/Nagarjunahs1992" target="_blank" rel="noopener"><span>GitHub</span><span>showcase repo ↗</span></a>
+      <div><span>Location</span><span>Bengaluru, India</span></div>
+    </div>
+    <form id="cform">
+      <label for="cname">name</label><input id="cname" required>
+      <label for="cemail">email</label><input id="cemail" type="email" required>
+      <label for="cmsg">message</label><textarea id="cmsg" required></textarea>
+      <button class="btn pri" type="submit" style="justify-content:center">Send (opens your email app)</button>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Nagarjuna H S</span><span>exit code 0 · all checks passed</span></div></footer>
+
+<script>
+const releases=[
+ {v:"v13",r:"QA Manager",co:"Pronto Networks",d:"Nov 2025 – now",s:"run",x:"Lead QA for cloud networking, device management and IoT platforms across Cloud and Embedded QA. Own test strategy, quality metrics and release sign-off. Brought AI into test design and triage, built Python + Playwright automation in CI/CD, and introduced security testing.",t:["QA strategy","Release sign-off","AI in QA","Wi-Fi auth","Security testing"]},
+ {v:"v12",r:"Senior Exploratory Tester",co:"Moolya Testing",d:"May 2025 – Nov 2025",s:"pass",x:"Led functional and exploratory testing across four products for a client platform. Set up the engagement's QA process and built reusable Playwright utilities.",t:["Exploratory","Playwright","Client QA"]},
+ {v:"v11",r:"Software Test Engineer II",co:"Peddle Digitals",d:"Jun 2024 – Dec 2024",s:"pass",x:"Owned API quality for REST and SOAP services: auth/RBAC, negative and backward-compatibility testing. Automated regression with Cypress and Selenium.",t:["API","Postman","Cypress"]},
+ {v:"v10",r:"SDET Lead",co:"BeepKart",d:"Apr 2022 – Jun 2024",s:"pass",x:"Led QA for mobile and web apps. Introduced AI-driven no-code automation, a centralised defect reporting system and QA training programmes.",t:["Team lead","TestRigor","Mobile & web"]},
+ {v:"v9",r:"Senior Software Test Engineer",co:"OSHRS (AMK & Softenger)",d:"Jan 2020 – Mar 2022",s:"pass",x:"Functional, API and database testing for payroll and HR systems. Built a Quality Management System aligned with ISO standards.",t:["Payroll / HR","SQL","QMS"]},
+ {v:"v8",r:"Software Test Engineer",co:"ZiniosEdge (formerly SourceEdge)",d:"Aug 2017 – Jan 2020",s:"pass",x:"Led CMMI and ISO compliance reviews. End-to-end, regression and API testing with SQL and MongoDB data checks.",t:["CMMI / ISO","API","Regression"]},
+ {v:"v7",r:"Test Engineer",co:"WinStrata Software Solutions",d:"Aug 2016 – Aug 2017",s:"pass",x:"Client UAT, plus functional and performance testing for a mobile application.",t:["UAT","Mobile"]},
+ {v:"v6",r:"Associate Software Engineer",co:"Maintec Technologies",d:"May 2014 – Jul 2016",s:"pass",x:"Integration testing across Siebel, ESB and CSS for a large telecom programme; production UAT.",t:["Integration","Telecom"]},
+ {v:"v5",r:"Technical Support Associate",co:"Compass BPO (now Aditya Birla Minacs)",d:"Jun 2013 – Apr 2014",s:"pass",x:"First-level technical support and troubleshooting. Where the habit of finding root causes started.",t:["Support"]}
+];
+const suites=[
+ {f:"ai",t:"AI-assisted test design",s:"Test design in hours instead of days, without trusting AI blindly.",
+  p:"Test design for complex networking features took days per feature, and coverage depended on who wrote the cases.",
+  a:["Fed requirements, user stories and screens to an AI model (Claude) to draft structured suites: functional, negative, boundary, role-based and end-to-end.","Made review mandatory: testers challenge, correct and extend every draft against a coverage checklist.","Shared prompt templates so the whole team gets consistent output."],
+  r:"First drafts arrive in hours. Reviews regularly catch cases that look right but test the wrong thing, which is why the review step stays."},
+ {f:"auto",t:"Self-service automation test runner",s:"A web UI so anyone on the team can run automation, no terminal needed.",
+  p:"The automation suite only ran from a terminal, so manual testers and seniors couldn't run it on demand across environments.",
+  a:["Designed a runner UI: login, environment picker, test folders with case counts, full descriptions and a required 'Run by' field.","Admin role to manage environment files, stored encrypted.","Detects new code pushes, shows what changed, and collects CI HTML reports and logs into one run history."],
+  r:"Regression runs became self-service for the team, with a record of who ran what, where and when."},
+ {f:"sec",t:"Debugging a Wi-Fi authentication flow",s:"Hotspot 2.0 / Passpoint on FreeRADIUS, and a security gap found on the way.",
+  p:"A Passpoint (EAP-TTLS) login flow wasn't creating user sessions. The cause was spread across a RADIUS server, a web service, a SOAP daemon and several datastores.",
+  a:["Built an isolated, parallel RADIUS test environment so changes could be tested without touching production.","Traced the flow with debug logs and fixed three integration defects: response format, a config naming mismatch and a missing parameter.","While tracing, found a configuration gap that let a set of users skip credential verification, and raised it."],
+  r:"Session creation working end to end, a real security risk closed, and a reusable debugging playbook for the team."},
+ {f:"sec",t:"Security testing as part of release",s:"OWASP ZAP scans and audit-fix validation inside QA.",
+  p:"Security testing happened rarely and outside QA, so audit fixes weren't systematically verified before release.",
+  a:["Introduced OWASP ZAP scanning (spider, AJAX spider, active scan) on staging, with findings shared as a report.","Led validation of security-audit fixes, with simple step-by-step test docs any tester could follow."],
+  r:"Security checks are now a repeatable part of release readiness."},
+ {f:"auto",t:"Python + Playwright framework",s:"UI and API tests, multi-environment, wired into CI/CD.",
+  p:"Regression was largely manual and slowed every release.",
+  a:["Built a modular framework (page objects, fixtures, folder-based suites) for UI and API tests.","Environment-driven config so one suite runs against several environments.","CI/CD integration with HTML reports, logs and a summary email for every run."],
+  r:"Faster, repeatable regression and a base the team extends module by module."},
+ {f:"ai",t:"AI-drafted release notes and QA docs",s:"From tracker release versions to customer-ready changelogs.",
+  p:"Release notes and test summaries took hours at the end of every release.",
+  a:["Connected AI with Jira and Confluence to draft customer-facing changelogs from release versions.","Used the same approach for test documentation and execution summaries, always reviewed before publishing."],
+  r:"Hours saved per release, and more consistent notes for customers."},
+ {f:"lead",t:"Owning release quality",s:"Quality gates, metrics and the go/no-go call.",
+  p:"Release decisions needed a consistent, evidence-based quality signal across Cloud and Embedded QA.",
+  a:["Defined QA standards, entry and exit criteria, and quality metrics: coverage, defect trends, release stability.","Introduced risk-based and SFDiPOT-style exploratory testing for high-impact features.","Set up the QA–Dev deployment and validation process to reduce production issues and rollbacks."],
+  r:"Go/no-go decisions based on evidence rather than gut feel."},
+ {f:"lead",t:"Building and mentoring QA teams",s:"From SDET lead to managing Cloud and Embedded QA.",
+  p:"Teams grow fastest when ownership and learning are explicit.",
+  a:["Assign product modules to owners, and review their test design and automation.","Run QA training, test and automation reviews, performance feedback and skill-gap plans.","Guest speaker for engineering students on how AI and technology are changing careers."],
+  r:"Testers who own modules end to end and move steadily from manual testing into automation."}
+];
+const coverage=[["Test strategy & release management",95,"expert"],["Functional, regression & exploratory",95,"expert"],["Team leadership & mentoring",88,"advanced"],["API testing (REST / SOAP)",85,"advanced"],["Automation: Playwright, Python, Selenium",80,"advanced"],["AI-assisted testing",80,"advanced"],["Network & Wi-Fi auth testing",70,"proficient"],["Security & performance (ZAP, K6)",65,"proficient"]];
+const deps={"automation":["playwright","python","pytest","selenium","cypress","testrigor"],"api":["postman","swagger","rest","soap"],"perf_security":["k6","owasp-zap"],"ci_tools":["github-actions","git","jira","confluence","azure-devops","sql"],"ai":["claude","prompt-design"],"network":["freeradius","passpoint","ssid-vlan","dns-dhcp","vpn"],"process":["agile-scrum","iso-27001","cmmi"]};
+
+const $=s=>document.querySelector(s);
+const sb={run:'<span class="badge b-run">running</span>',pass:'<span class="badge b-pass">✓ shipped</span>'};
+$('#rel').innerHTML='<div class="row head"><span>tag</span><span>role</span><span>org</span><span>date</span><span>status</span></div>'+
+ releases.map((r,i)=>`<div class="row" data-i="${i}" tabindex="0"><span class="tagv">${r.v}</span><span class="r">${r.r}</span><span class="co">${r.co}</span><span class="d">${r.d}</span><span>${sb[r.s]}</span></div><div class="detail" id="d${i}"><span class="mono" style="font-size:12.5px;color:var(--muted)">${r.co} · ${r.d}</span><br>${r.x}<div class="chips">${r.t.map(t=>`<span class="chip">${t}</span>`).join('')}</div></div>`).join('');
+const togRow=row=>{if(row&&row.dataset.i)$('#d'+row.dataset.i).classList.toggle('on')};
+$('#rel').addEventListener('click',e=>togRow(e.target.closest('.row:not(.head)')));
+$('#rel').addEventListener('keydown',e=>{if(e.key==='Enter')togRow(e.target.closest('.row:not(.head)'))});
+$('#d0').classList.add('on');
+
+$('#suites').innerHTML=suites.map(s=>`<div class="suite" data-f="${s.f}">
+ <div class="shead" tabindex="0"><span class="chev">›</span><div><h3>${s.t}</h3><p>${s.s}</p></div><span class="badge b-pass">PASSED</span><span class="dur">${s.a.length+2} checks</span></div>
+ <div class="sbody">
+  <div class="case"><span class="ok">✓</span><span class="k">given</span><div>${s.p}</div></div>
+  <div class="case"><span class="ok">✓</span><span class="k">when</span><ul>${s.a.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div class="case"><span class="ok">✓</span><span class="k">then</span><div>${s.r}</div></div>
+ </div></div>`).join('');
+document.querySelectorAll('.shead').forEach(h=>{const t=()=>h.parentElement.classList.toggle('open');h.onclick=t;h.onkeydown=e=>{if(e.key==='Enter')t()}});
+document.querySelector('.suite').classList.add('open');
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('.suite').forEach(s=>s.classList.toggle('hide',b.dataset.f!=='all'&&s.dataset.f!==b.dataset.f))});
+
+$('#covlist').innerHTML=coverage.map(c=>`<div class="cl"><span>${c[0]}</span><span class="track"><i data-w="${c[1]}"></i></span><em>${c[2]}</em></div>`).join('');
+$('#deps').innerHTML='{<br>'+Object.entries(deps).map(([k,v],i,a)=>`&nbsp;&nbsp;<span class="k">"${k}"</span>: [${v.map(x=>`<span class="v">"${x}"</span>`).join(', ')}]${i<a.length-1?',':''}`).join('<br>')+'<br>}';
+
+const lines=[
+ ['m','$ ./run-career.sh --profile nagarjuna-hs',-1],
+ ['c','▸ checkout',0],['g','  ✓ 13+ years · Bengaluru',-1],
+ ['c','▸ build',1],['g','  ✓ manual → api → automation → lead → manager',-1],
+ ['c','▸ test',2],['g','  ✓ 8 case studies passed',-1],
+ ['c','▸ scan',3],['g','  ✓ playwright python k6 zap claude',-1],
+ ['c','▸ deploy',4],['y','  ● open to good conversations',-1],
+ ['m','',-1],['g','✓ pipeline passed · exit 0',5]
+];
+const log=$('#log');let li=0;const st=[...document.querySelectorAll('.stage')];
+function step(){
+  if(li>=lines.length){log.insertAdjacentHTML('beforeend','<span class="cursor"></span>');$('#pipestatus').innerHTML='<span class="badge b-pass">✓ passed</span>';return}
+  const [c,t,idx]=lines[li];log.insertAdjacentHTML('beforeend',`<div class="${c}">${t||'&nbsp;'}</div>`);
+  if(idx>=0)st.forEach((s,k)=>{s.classList.toggle('done',k<idx);s.classList.toggle('active',k===idx)});
+  li++;setTimeout(step,idx>=0?300:450);
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){li=lines.length;lines.forEach(([c,t])=>log.insertAdjacentHTML('beforeend',`<div class="${c}">${t||'&nbsp;'}</div>`));st.forEach(s=>s.classList.add('done'));step()}else setTimeout(step,300);
+
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;
+  en.target.querySelectorAll('.track i').forEach(i=>i.style.width=i.dataset.w+'%');
+  if(en.target.id==='summary')$('#arc').style.strokeDashoffset='0';
+  io.unobserve(en.target)}),{threshold:.2});
+['#summary','#coverage'].forEach(s=>io.observe($(s)));
+
+const root=document.documentElement;
+function getT(){try{return localStorage.getItem('theme')}catch(e){return null}}
+function setT(v){root.dataset.theme=v;try{localStorage.setItem('theme',v)}catch(e){}}
+setT(getT()||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('#theme').onclick=()=>setT(root.dataset.theme==='dark'?'light':'dark');
+
+$('#cform').addEventListener('submit',e=>{e.preventDefault();
+  const n=$('#cname').value,em=$('#cemail').value,m=$('#cmsg').value;
+  location.href=`mailto:nagarjunahs1992@gmail.com?subject=${encodeURIComponent('Portfolio: message from '+n)}&body=${encodeURIComponent(m+'\n\n— '+n+' ('+em+')')}`});
+$('#yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
