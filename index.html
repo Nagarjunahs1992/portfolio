@@ -182,6 +182,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .links2 a,.links2 div{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
 .repos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .repo-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
 .repo-card .rn{font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -192,8 +193,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .repo-links a:hover{border-color:var(--pass);color:var(--pass)}
 .repo-note{grid-column:1/-1;font-size:13px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
 @media (max-width:920px){.repos{grid-template-columns:1fr}}
-
-  .impact{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.impact{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .imp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .imp .k{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
 .imp .ba{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
@@ -202,7 +202,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .imp p{font-size:13.5px;color:var(--ink2)}
 @media (max-width:920px){.impact{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.impact{grid-template-columns:1fr}}
-  
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.why div{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--pass);border-radius:12px;padding:16px 18px}
+.why b{display:block;font-size:16px;margin-bottom:4px}
+.why p{font-size:14px;color:var(--ink2)}
+.fit{margin-top:12px;font-size:14.5px;color:var(--ink2)}
+.fit b{color:var(--ink)}
+@media (max-width:920px){.why{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -251,7 +257,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </div>
 
-  <section id="impact"><div class="wrap">
+<section id="why" style="padding-top:56px"><div class="wrap">
+  <div class="sh"><span class="step">why</span><h2>Why hire me</h2></div>
+  <div class="why" style="margin-top:16px">
+    <div><b>Releases become predictable</b><p>Risk-based test strategy, clear entry/exit criteria and an evidence-based go/no-go on every release, 2–3 a month today.</p></div>
+    <div><b>Testing gets faster</b><p>Full regression from ~3 days to 30–40 minutes with 4,445 automated tests, and AI-drafted test design that a human always reviews.</p></div>
+    <div><b>People and tools scale</b><p>Testers own modules end to end, manual testers move into automation, and self-service tools let anyone run the suite.</p></div>
+  </div>
+  <p class="fit"><b>Best fit:</b> product teams in networking, security, cloud or IoT that want QA to speed releases up, not slow them down.</p>
+</div></section>
+
+<section id="impact"><div class="wrap">
   <div class="sh"><span class="step">diff</span><h2>Before → after</h2></div>
   <p class="desc">What changed in my current role, leading a 3-person QA team across Cloud and Embedded, with 2–3 releases a month.</p>
   <div class="impact">
@@ -303,7 +319,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div id="suites"></div>
 </div></section>
 
-  <section id="playbook"><div class="wrap">
+<section id="playbook"><div class="wrap">
   <div class="sh"><span class="step">playbook</span><h2>How I'd run your QA team</h2></div>
   <p class="desc">The templates I bring to a new team, ready to read or print.</p>
   <div class="repos">
@@ -321,7 +337,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </div></section>
 
-  <section id="repos"><div class="wrap">
+<section id="repos"><div class="wrap">
   <div class="sh"><span class="step">source</span><h2>Frameworks I've built</h2></div>
   <p class="desc">Public versions of the frameworks I build for teams: same patterns, written from scratch, running against a demo app. Clone them and run them.</p>
   <div class="repos">
@@ -452,6 +468,10 @@ const suites=[
   p:"Release notes and test summaries were written by hand at the end of every release.",
   a:["Connected AI with Jira and Confluence to draft customer-facing changelogs from release versions.","Used the same approach for test documentation and execution summaries, always reviewed before publishing."],
   r:"Release notes now take 5–10 minutes instead of about 30, and read more consistently for customers."},
+ {f:"lead",t:"Running QA across two teams and time zones",s:"A daily handoff that turns device checks around overnight.",
+  p:"Device, switch and firmware checks needed a second team working different hours, with only a few hours of overlap. Handoffs were informal, so issues waited a day or more for an answer.",
+  a:["Split the work clearly: my team verifies through UI, logs and API; the second team owns hands-on device and firmware checks.","Introduced one prioritised handoff list, posted every day by 7 PM IST, so the most important device checks go first.","Agreed a fixed report-back time of 9:30 AM IST, so results are waiting when my team starts."],
+  r:"A predictable overnight turnaround on device issues, with no one waiting for overlap hours and a written trail of every handoff."},
  {f:"lead",t:"Owning release quality",s:"Quality gates, metrics and the go/no-go call.",
   p:"Release decisions needed a consistent, evidence-based quality signal across Cloud and Embedded QA.",
   a:["Defined QA standards, entry and exit criteria, and quality metrics: coverage, defect trends, release stability.","Introduced risk-based and SFDiPOT-style exploratory testing for high-impact features.","Set up the QA–Dev deployment and validation process to reduce production issues and rollbacks."],
@@ -493,7 +513,7 @@ const lines=[
  ['m','$ ./run-career.sh --profile nagarjuna-hs',-1],
  ['c','▸ checkout',0],['g','  ✓ 13+ years · Bengaluru',-1],
  ['c','▸ build',1],['g','  ✓ manual → api → automation → lead → manager',-1],
- ['c','▸ test',2],['g','  ✓ 8 case studies passed',-1],
+ ['c','▸ test',2],['g','  ✓ 9 case studies passed',-1],
  ['c','▸ scan',3],['g','  ✓ playwright python k6 zap claude',-1],
  ['c','▸ deploy',4],['y','  ● open to good conversations',-1],
  ['m','',-1],['g','✓ pipeline passed · exit 0',5]
