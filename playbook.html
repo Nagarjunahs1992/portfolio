@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Manager Playbook | Nagarjuna H S</title>
+<meta name="description" content="How Nagarjuna H S runs QA: a first-90-days plan, one-page test strategy, release go/no-go checklist, QA metrics and a bug report template.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--sunk:#efeee9;--ink:#16181d;--ink2:#4a505c;--muted:#7d838e;--line:#dedcd5;
+  --pass:#1f8a4c;--passbg:#e3f3e9;--run:#b26e00;--runbg:#fbf0dc;--fail:#c2372f;--failbg:#fbe3e1;--info:#2f5bd3;--infobg:#e6ecfb}
+:root[data-theme="dark"]{--bg:#0f1114;--panel:#16191e;--sunk:#1c2026;--ink:#e9ebef;--ink2:#aab0bb;--muted:#7b828e;--line:#2a2f37;
+  --pass:#3fbf73;--passbg:#173224;--run:#e0a63a;--runbg:#352a14;--fail:#ef6b62;--failbg:#3a1c1a;--info:#7d9cf0;--infobg:#1b2440}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;gap:12px;height:56px}
+.top a{text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:13.5px}
+.sp{flex:1}
+.ib{height:34px;min-width:34px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;font:inherit;font-size:13px;color:var(--ink)}
+header.hero{padding:52px 0 18px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-.03em;margin:10px 0 12px}
+h1 em{font-style:normal;color:var(--pass)}
+.lead{font-size:17.5px;color:var(--ink2);max-width:680px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.toc a{font-family:"IBM Plex Mono",monospace;font-size:13px;text-decoration:none;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.toc a:hover{border-color:var(--pass);color:var(--pass)}
+.note{font-size:13px;color:var(--muted);font-family:"IBM Plex Mono",monospace;margin-top:12px}
+section{padding:56px 0 8px}
+.sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.step{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--pass);border:1px solid var(--pass);border-radius:6px;padding:1px 8px}
+h2{font-size:clamp(24px,3.2vw,32px);letter-spacing:-.02em;line-height:1.2}
+.desc{color:var(--ink2);max-width:680px;margin:8px 0 22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+h3{font-size:16.5px;margin-bottom:6px}
+h4{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:16px 0 6px}
+ul.clean{padding-left:18px;color:var(--ink2)} ul.clean li{margin:3px 0}
+p.body{color:var(--ink2)}
+
+/* 90 days */
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.phase{position:relative}
+.phase .days{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--pass);font-weight:600}
+.phase .goal{font-weight:600;margin:2px 0 4px}
+.deliv{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px}
+.deliv b{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);font-weight:500;display:block}
+.day90{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.day90 div{background:var(--passbg);color:var(--ink);border-radius:12px;padding:14px 16px;font-size:14px}
+.day90 b{display:block;color:var(--pass)}
+
+/* strategy */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.04em;background:var(--sunk)}
+.tw{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:auto}
+.lvl{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:20px;white-space:nowrap}
+.hi{background:var(--failbg);color:var(--fail)} .md{background:var(--runbg);color:var(--run)} .lo{background:var(--passbg);color:var(--pass)}
+
+/* checklist */
+.gonogo{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}
+.group{margin-bottom:12px}
+.group h3{font-size:15px;margin-bottom:4px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px;cursor:pointer}
+.chk:last-child{border-bottom:0}
+.chk input{margin-top:5px;width:16px;height:16px;accent-color:var(--pass);flex:none}
+.chk .must{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--fail);border:1px solid var(--fail);border-radius:5px;padding:0 5px;margin-left:6px;white-space:nowrap}
+.verdict{position:sticky;top:76px}
+.vbig{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:4px 0}
+.vbig.go{color:var(--pass)} .vbig.cond{color:var(--run)} .vbig.nogo{color:var(--fail)}
+.bar{height:8px;border-radius:5px;background:var(--sunk);overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--pass);width:0;transition:width .3s}
+.rules{font-size:13px;color:var(--ink2);margin-top:10px}
+
+/* metrics */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile .k{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.tile .v{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:2px 0}
+.tile .t{font-family:"IBM Plex Mono",monospace;font-size:12px}
+.tile .t.ok{color:var(--pass)} .tile .t.warn{color:var(--run)}
+.tile p{font-size:13.5px;color:var(--ink2);margin-top:6px}
+.tile .f{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);margin-top:6px}
+.chart{margin-top:14px}
+.chart svg{width:100%;height:auto;display:block}
+.chart .cap{font-size:13.5px;color:var(--ink2);margin-bottom:6px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:6px 9px;border-radius:7px;white-space:nowrap;opacity:0;transition:opacity .1s}
+.sample{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;background:var(--runbg);color:var(--run);border-radius:5px;padding:1px 7px;margin-left:6px}
+
+/* bug */
+.bug pre{background:var(--sunk);border-radius:10px;padding:14px 16px;font-family:"IBM Plex Mono",monospace;font-size:12.8px;line-height:1.75;white-space:pre-wrap;color:var(--ink)}
+.copy{float:right}
+
+footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:900px){.phases,.grid2,.gonogo{grid-template-columns:1fr}.day90{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:1fr 1fr}.verdict{position:static}}
+@media (max-width:560px){.wrap{padding:0 16px}.day90,.tiles{grid-template-columns:1fr}}
+@media print{
+  .top,.toc,.ib,.copy,.chart{display:none!important}
+  body{background:#fff;color:#000} .card,.tw,.tile{border-color:#bbb;break-inside:avoid}
+  section{padding:24px 0 0;break-before:page} section#plan{break-before:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap topin">
+  <a href="./">← portfolio</a><span class="sp"></span>
+  <button class="ib" onclick="window.print()" title="Print or save as PDF">Print / PDF</button>
+  <button class="ib" id="theme" aria-label="Toggle dark mode">◐</button>
+</div></div>
+
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">playbook.md · how I run QA</div>
+  <h1>The QA Manager <em>playbook</em></h1>
+  <p class="lead">What I'd bring to your team from day one: how I spend my first 90 days, the one-page test strategy I start from, the release checklist I sign off against, the metrics I report, and the bug report format I ask for.</p>
+  <nav class="toc">
+    <a href="#plan">01 · first 90 days</a><a href="#strategy">02 · test strategy</a><a href="#release">03 · go / no-go</a><a href="#metrics">04 · QA metrics</a><a href="#bugs">05 · bug reports</a>
+  </nav>
+  <p class="note">Generic templates written from scratch. No employer or customer material is used.</p>
+</header>
+
+<!-- ======================================================= 90 DAYS -->
+<section id="plan">
+  <div class="sh"><span class="step">01</span><h2>My first 90 days as your QA Manager</h2></div>
+  <p class="desc">Listen first, fix what hurts most, then make it repeatable. Each phase ends with something you can see.</p>
+  <div class="phases">
+    <div class="card phase">
+      <div class="days">DAYS 1–30</div><div class="goal">Listen and map</div>
+      <ul class="clean">
+        <li>1:1s with every tester, dev lead, PM and support lead</li>
+        <li>Map products, environments, release flow and who owns what</li>
+        <li>Review the last 3 releases: what escaped, and why</li>
+        <li>Audit test cases, automation health and flaky tests</li>
+        <li>Pair-test a live feature to learn the product myself</li>
+      </ul>
+      <div class="deliv"><b>DELIVERABLE</b>QA health report with the top 5 risks, plus a 60-day plan agreed with engineering</div>
+    </div>
+    <div class="card phase">
+      <div class="days">DAYS 31–60</div><div class="goal">Fix the biggest gaps</div>
+      <ul class="clean">
+        <li>Introduce the one-page test strategy and risk-based depth</li>
+        <li>Agree entry/exit criteria and the go/no-go checklist</li>
+        <li>Stabilise the regression suite: fix or quarantine flaky tests</li>
+        <li>Automate the top-10 most repeated manual checks</li>
+        <li>Set a simple defect triage rhythm with dev leads</li>
+      </ul>
+      <div class="deliv"><b>DELIVERABLE</b>First release signed off with the new checklist; a trusted, green regression run</div>
+    </div>
+    <div class="card phase">
+      <div class="days">DAYS 61–90</div><div class="goal">Scale and measure</div>
+      <ul class="clean">
+        <li>Weekly QA dashboard: escapes, coverage, run time, flakiness</li>
+        <li>Move testing left: test cases reviewed at story refinement</li>
+        <li>AI-assisted test design with mandatory human review</li>
+        <li>Individual growth plans for every team member</li>
+        <li>Self-service automation so anyone can run the suite</li>
+      </ul>
+      <div class="deliv"><b>DELIVERABLE</b>Metrics baseline and 6-month QA roadmap presented to leadership</div>
+    </div>
+  </div>
+  <div class="day90">
+    <div><b>Visible</b>Everyone knows the quality status of a release without asking QA</div>
+    <div><b>Predictable</b>Releases go out against agreed criteria, not gut feel</div>
+    <div><b>Faster</b>Regression runs in hours or minutes, not days</div>
+    <div><b>Growing</b>Testers own modules and are building automation skills</div>
+  </div>
+</section>
+
+<!-- ===================================================== STRATEGY -->
+<section id="strategy">
+  <div class="sh"><span class="step">02</span><h2>One-page test strategy</h2></div>
+  <p class="desc">The template I start every product or major feature from. It fits on one page on purpose: if it doesn't, nobody reads it.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>1. Scope</h3>
+      <p class="body">What's in, what's out, and why. Name the features, platforms and integrations. Out-of-scope items are listed explicitly so nobody assumes they were tested.</p>
+      <h4>2. Quality goals</h4>
+      <ul class="clean"><li>No open critical (S1) defects at release</li><li>Key user journeys pass on every supported platform</li><li>No regression in performance beyond agreed budget</li></ul>
+      <h4>3. Test levels and types</h4>
+      <ul class="clean"><li>Unit and API: developers, in CI on every PR</li><li>Integration and E2E: QA, automated where stable</li><li>Exploratory: time-boxed sessions per risk area</li><li>Non-functional: security, performance, compatibility</li><li>UAT: product owner, on release candidate</li></ul>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">4. Environments and data</h4>
+      <p class="body">Which environment is used for what, who refreshes it, and how test data is created (seeded through the API, never copied from production).</p>
+      <h4>5. Entry criteria</h4>
+      <ul class="clean"><li>Stories have acceptance criteria and are refined</li><li>Build deployed and smoke tests green</li><li>Test data and accounts ready</li></ul>
+      <h4>6. Exit criteria</h4>
+      <ul class="clean"><li>All high-risk areas tested to the planned depth</li><li>No open S1; S2s fixed or formally waived</li><li>Regression green; known issues documented</li></ul>
+      <h4>7. Reporting</h4>
+      <p class="body">Daily status in the team channel, a release report at sign-off, weekly metrics for leadership.</p>
+    </div>
+  </div>
+  <h4 style="margin-top:22px">8. Risk-based depth: where the effort goes</h4>
+  <div class="tw"><table>
+    <thead><tr><th>Area (example)</th><th>Impact if it fails</th><th>Likelihood</th><th>Test depth</th></tr></thead>
+    <tbody>
+      <tr><td>Login, authentication, roles</td><td><span class="lvl hi">high</span></td><td><span class="lvl md">medium</span></td><td>Full functional, negative, RBAC, security scan, automated regression</td></tr>
+      <tr><td>Network or device configuration push</td><td><span class="lvl hi">high</span></td><td><span class="lvl hi">high</span></td><td>Full coverage, boundary values, real-device checks, exploratory sessions</td></tr>
+      <tr><td>Firmware upgrade</td><td><span class="lvl hi">high</span></td><td><span class="lvl md">medium</span></td><td>Upgrade/downgrade paths, interruption and rollback tests</td></tr>
+      <tr><td>Reports and dashboards</td><td><span class="lvl md">medium</span></td><td><span class="lvl md">medium</span></td><td>Data accuracy against the API, key filters, automated smoke</td></tr>
+      <tr><td>Settings pages, cosmetic UI</td><td><span class="lvl lo">low</span></td><td><span class="lvl lo">low</span></td><td>Smoke and visual check only</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="card"><h3>9. Automation approach</h3><p class="body">Automate what is stable, repeated and high-risk. API before UI. Every automated test has an owner and a one-line description. Flaky tests are fixed or quarantined within a week, never ignored.</p></div>
+    <div class="card"><h3>10. Defects and roles</h3><p class="body">Severity is set by QA, priority by product. S1 defects are triaged the same day. QA owns the strategy and sign-off; developers own unit tests; product owns acceptance.</p></div>
+  </div>
+</section>
+
+<!-- ====================================================== GO / NO-GO -->
+<section id="release">
+  <div class="sh"><span class="step">03</span><h2>Release go / no-go checklist</h2></div>
+  <p class="desc">The checklist I sign releases off against. It's interactive: tick the items and the verdict updates. Items marked <b>must</b> block the release on their own.</p>
+  <div class="gonogo">
+    <div class="card" id="checklist"></div>
+    <div class="card verdict">
+      <div class="mono" style="font-size:12px;color:var(--muted)">VERDICT</div>
+      <div class="vbig nogo" id="vtext">NO-GO</div>
+      <div id="vwhy" style="font-size:14px;color:var(--ink2)"></div>
+      <div class="bar"><i id="vbar"></i></div>
+      <div class="mono" style="font-size:12.5px" id="vcount"></div>
+      <div class="rules"><b>Rules</b><br>All <i>must</i> items ticked and everything else done → <b>GO</b>.<br>All <i>must</i> items ticked, a few others open → <b>GO with conditions</b>: each open item needs an owner and a date.<br>Any <i>must</i> item open → <b>NO-GO</b>.</div>
+      <button class="ib" id="reset" style="margin-top:12px">Reset</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== METRICS -->
+<section id="metrics">
+  <div class="sh"><span class="step">04</span><h2>QA metrics I report <span class="sample">sample data</span></h2></div>
+  <p class="desc">Few metrics, each with a definition and a target, and each tied to a decision. The numbers below are illustrative, to show the format.</p>
+  <div class="tiles" id="tiles"></div>
+  <div class="card chart" style="position:relative">
+    <div class="cap"><b>Defect escape rate by release</b>, falling as automation and risk-based testing take hold <span class="sample">sample data</span></div>
+    <div id="chart"></div>
+    <div class="tip" id="tip"></div>
+  </div>
+</section>
+
+<!-- =========================================================== BUGS -->
+<section id="bugs">
+  <div class="sh"><span class="step">05</span><h2>Bug report template</h2></div>
+  <p class="desc">A good bug report gets fixed on the first read. This is the format I ask my team to use, with an example filled in.</p>
+  <div class="grid2">
+    <div class="card bug">
+      <button class="ib copy" id="copybug">Copy template</button>
+      <h3>Template</h3>
+<pre id="bugtpl">Title: [Area] What breaks, when, for whom
+
+Environment: build / version, environment, browser or device
+Severity: S1 critical · S2 major · S3 minor · S4 trivial
+Pre-condition: one short line
+
+Steps to reproduce:
+1.
+2.
+3.
+
+Expected result:
+Actual result:
+
+Evidence: screenshot / video / log excerpt / request ID
+Frequency: always · intermittent (x of y tries)
+Notes: workaround, first build seen, related tickets</pre>
+    </div>
+    <div class="card bug">
+      <h3>Filled-in example</h3>
+<pre>Title: [Networks] Saving a WPA2 network with a
+63-character passphrase shows "invalid passphrase"
+
+Environment: build 4.2.0-rc1, staging, Chrome 131
+Severity: S2 major
+Pre-condition: logged in as admin
+
+Steps to reproduce:
+1. Networks → Add network
+2. Security = WPA2, passphrase = 63 characters
+3. Click Save
+
+Expected result: network saved (8–63 is allowed)
+Actual result: error "invalid passphrase";
+62 characters works, so the upper limit is off by one
+
+Evidence: screen recording, API response 422
+Frequency: always (5/5)
+Notes: same check passes through the API directly,
+so the bug is in UI validation only</pre>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>What makes it a good report</h3>
+    <ul class="clean">
+      <li>The title alone tells a developer where to look</li>
+      <li>One bug per report; steps a new joiner could follow</li>
+      <li>Boundaries tried around the failure (62 works, 63 fails) save hours of debugging</li>
+      <li>Says what layer is wrong when you can tell (UI vs API vs device)</li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<footer><div class="wrap"><span>Nagarjuna H S · QA Manager</span><span><a href="./">portfolio</a> · <a href="https://www.linkedin.com/in/nagarjuna-hs/" target="_blank" rel="noopener">linkedin</a> · <a href="mailto:nagarjunahs1992@gmail.com">email</a></span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+
+/* ---------------- checklist ---------------- */
+const groups=[
+ ["Scope & build",[["All planned stories are done or explicitly moved out",1],["Release notes drafted and reviewed",0],["Release candidate build is the one that was tested",1]]],
+ ["Testing",[["Regression suite green on the release candidate",1],["High-risk areas tested to the planned depth",1],["Exploratory session done on new features",0],["UAT signed off by the product owner",0]]],
+ ["Defects",[["No open S1 (critical) defects",1],["Open S2 defects fixed or formally waived by product",1],["Known issues documented for support",0]]],
+ ["Non-functional",[["Security scan run; no new high findings",1],["Performance within the agreed budget",0],["Upgrade / migration path tested",0]]],
+ ["Operational readiness",[["Rollback plan written and tested",1],["Monitoring and alerts in place for new features",0],["Support team briefed",0]]]
+];
+const box=$('#checklist');
+box.innerHTML=groups.map(([g,items],gi)=>`<div class="group"><h3>${g}</h3>${items.map(([t,m],i)=>
+ `<label class="chk"><input type="checkbox" data-must="${m}"><span>${t}${m?'<span class="must">must</span>':''}</span></label>`).join('')}</div>`).join('');
+function verdict(){
+  const all=[...box.querySelectorAll('input')], done=all.filter(c=>c.checked).length;
+  const mustOpen=all.filter(c=>c.dataset.must==='1'&&!c.checked).length, otherOpen=all.filter(c=>c.dataset.must==='0'&&!c.checked).length;
+  const v=$('#vtext'), w=$('#vwhy');
+  if(mustOpen){v.textContent='NO-GO';v.className='vbig nogo';w.textContent=`${mustOpen} blocking item${mustOpen>1?'s':''} still open.`}
+  else if(otherOpen){v.textContent='GO with conditions';v.className='vbig cond';w.textContent=`${otherOpen} non-blocking item${otherOpen>1?'s':''} open. Each needs an owner and a date.`}
+  else{v.textContent='GO';v.className='vbig go';w.textContent='Every check passed. Ship it.'}
+  $('#vbar').style.width=(done/all.length*100)+'%';$('#vcount').textContent=`${done} / ${all.length} checks done`;
+}
+box.addEventListener('change',verdict);$('#reset').onclick=()=>{box.querySelectorAll('input').forEach(c=>c.checked=false);verdict()};verdict();
+
+/* ---------------- metric tiles ---------------- */
+const tiles=[
+ ["defect escape rate","6%","target < 5%","warn","Bugs found after release ÷ all bugs found for that release.","Tells you if testing catches what matters before customers do."],
+ ["automation coverage","50%","target 70% by Q3","warn","Automated regression cases ÷ total regression cases.","Shows how much regression no longer needs manual effort."],
+ ["regression run time","35 min","target < 45 min","ok","Wall-clock time for the full automated regression.","Decides how often you can safely release."],
+ ["flaky test rate","1.8%","target < 2%","ok","Tests that pass and fail on the same code ÷ all automated tests.","Above 2%, people stop trusting red builds."],
+ ["S1 time to triage","4 h","target same day","ok","Median time from a critical bug being raised to an owner and plan.","Shows the team reacts fast to what really hurts."],
+ ["release readiness","GO with 2","conditions this release","warn","Verdict from the go/no-go checklist at sign-off.","One word leadership can act on."]
+];
+$('#tiles').innerHTML=tiles.map(([k,v,t,c,f,w])=>`<div class="card tile"><div class="k">${k}</div><div class="v">${v}</div><div class="t ${c}">${c==='ok'?'✓':'●'} ${t}</div><p>${w}</p><div class="f">${f}</div></div>`).join('');
+
+/* ---------------- escape-rate chart (single series, hover tooltip) ---------------- */
+const data=[["R1",14],["R2",12],["R3",11],["R4",8],["R5",7],["R6",6]];
+function drawChart(){
+  const el=$('#chart'), W=el.clientWidth||600, H=220, m={l:40,r:16,t:14,b:30};
+  const css=getComputedStyle(document.documentElement), line=css.getPropertyValue('--pass').trim(),
+        grid=css.getPropertyValue('--line').trim(), muted=css.getPropertyValue('--muted').trim(), surf=css.getPropertyValue('--panel').trim();
+  const x=i=>m.l+i*(W-m.l-m.r)/(data.length-1), y=v=>m.t+(1-v/16)*(H-m.t-m.b);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Defect escape rate fell from 14% in release 1 to 6% in release 6 (sample data)">`;
+  [0,4,8,12,16].forEach(v=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${grid}" stroke-width="1"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="${muted}" font-family="IBM Plex Mono,monospace">${v}%</text>`});
+  data.forEach(([l],i)=>{s+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="${muted}" font-family="IBM Plex Mono,monospace">${l}</text>`});
+  s+=`<path d="${data.map(([,v],i)=>(i?'L':'M')+x(i)+','+y(v)).join(' ')}" fill="none" stroke="${line}" stroke-width="2" stroke-linejoin="round"/>`;
+  data.forEach(([l,v],i)=>{s+=`<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="${line}" stroke="${surf}" stroke-width="2"/>`});
+  const [ll,lv]=data[data.length-1];
+  s+=`<text x="${x(data.length-1)-8}" y="${y(lv)-12}" text-anchor="end" font-size="12" font-weight="600" fill="currentColor">${lv}%</text>`;
+  s+=`<line id="xh" y1="${m.t}" y2="${H-m.b}" stroke="${muted}" stroke-dasharray="3 3" opacity="0"/>`;
+  s+=`<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent" id="hit"/></svg>`;
+  el.innerHTML=s;
+  const hit=el.querySelector('#hit'), xh=el.querySelector('#xh'), tip=$('#tip');
+  hit.addEventListener('mousemove',e=>{const r=el.querySelector('svg').getBoundingClientRect(), px=(e.clientX-r.left)*W/r.width;
+    const i=Math.max(0,Math.min(data.length-1,Math.round((px-m.l)/((W-m.l-m.r)/(data.length-1)))));
+    xh.setAttribute('x1',x(i));xh.setAttribute('x2',x(i));xh.setAttribute('opacity','1');
+    tip.textContent=`Release ${data[i][0].slice(1)}: ${data[i][1]}% escaped`;tip.style.opacity=1;
+    tip.style.left=(x(i)*r.width/W+22)+'px';tip.style.top=(y(data[i][1])*r.width/W+30)+'px'});
+  hit.addEventListener('mouseleave',()=>{xh.setAttribute('opacity','0');tip.style.opacity=0});
+}
+
+/* ---------------- copy, theme ---------------- */
+$('#copybug').onclick=async()=>{try{await navigator.clipboard.writeText($('#bugtpl').innerText);$('#copybug').textContent='Copied ✓'}catch(e){$('#copybug').textContent='Select & copy'}};
+const root=document.documentElement;
+function setT(v){root.dataset.theme=v;try{localStorage.setItem('theme',v)}catch(e){};drawChart()}
+let saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
+setT(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('#theme').onclick=()=>setT(root.dataset.theme==='dark'?'light':'dark');
+addEventListener('resize',drawChart);
+</script>
+</body>
+</html>
