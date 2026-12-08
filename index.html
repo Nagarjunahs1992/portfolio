@@ -209,6 +209,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .fit{margin-top:12px;font-size:14.5px;color:var(--ink2)}
 .fit b{color:var(--ink)}
 @media (max-width:920px){.why{grid-template-columns:1fr}}
+a.art{text-decoration:none}a.art:hover{border-color:var(--pass)}
+.teach{display:grid;grid-template-columns:1fr 1.15fr;gap:14px}
+.tcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.tcard .tb{padding:18px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tcard img{width:100%;height:260px;object-fit:cover;object-position:center 30%;display:block}
+.tcard h3{font-size:17px}.tcard p{color:var(--ink2);font-size:14.5px}
+.tcard .meta2{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted)}
+@media (max-width:920px){.teach{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -383,12 +391,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </div></section>
 
+<section id="teaching"><div class="wrap">
+  <div class="sh"><span class="step">community</span><h2>Teaching & speaking</h2></div>
+  <p class="desc">I enjoy helping people start and grow in testing.</p>
+  <div class="teach">
+    <div class="tcard"><div class="tb">
+      <div class="meta2">trainer · Bengaluru</div>
+      <h3>Educate Coaching Center</h3>
+      <p>I coach students and career-switchers in software testing (manual testing, test design, automation) and Java, with a focus on the practical skills teams actually hire for.</p>
+      <div class="chips"><span class="chip">Manual testing</span><span class="chip">Test design</span><span class="chip">Automation</span><span class="chip">Java</span></div>
+      <div class="repo-links" style="margin-top:auto"><a href="mailto:nagarjunahs1992@gmail.com?subject=Coaching%20enquiry">Ask about coaching ✉</a></div>
+    </div></div>
+    <div class="tcard">
+      <img src="guest-speaker-udaan-2025.jpg" alt="Nagarjuna H S being welcomed as guest speaker at the Udaan BE orientation programme, Rathinam Institute of Technology, Bengaluru" loading="lazy">
+      <div class="tb">
+        <div class="meta2">guest speaker · 2025</div>
+        <h3>Udaan BE Orientation Programme, Rathinam Institute of Technology</h3>
+        <p>Led a think-tank session on <i>"The Future of Work: Changing Job Roles Across Industries"</i> for the incoming engineering batch, on how technology and AI are reshaping careers. Powered by Sunstone.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
 <section id="artifacts"><div class="wrap">
   <div class="sh"><span class="step">artifacts</span><h2>Certifications & education</h2></div>
   <p class="desc">Build artifacts kept from the pipeline.</p>
   <div class="arts">
-    <div class="art"><span class="ic">TM</span><div><b>ISTQB Advanced Level – Test Manager</b><span>CTAL-TM · ISTQB · 2024</span></div></div>
-    <div class="art"><span class="ic">FL</span><div><b>ISTQB Foundation Level</b><span>CTFL · ISTQB · 2024</span></div></div>
+    <a class="art" href="ctal-tm-certificate.pdf" target="_blank" rel="noopener"><span class="ic">TM</span><div><b>ISTQB Advanced Level – Test Manager</b><span>Indian Testing Board · No. CTAL-TM-3928 · 8 May 2024 · view certificate ↗</span></div></a>
+    <a class="art" href="ctfl-certificate.pdf" target="_blank" rel="noopener"><span class="ic">FL</span><div><b>ISTQB Foundation Level</b><span>Indian Testing Board · No. CTFL-133288 · 15 Feb 2024 · view certificate ↗</span></div></a>
     <div class="art"><span class="ic">CSM</span><div><b>Certified ScrumMaster</b><span>Scrum Alliance · 2022</span></div></div>
     <div class="art"><span class="ic">ISO</span><div><b>ISO/IEC 27001:2013 ISMS Internal Auditor</b><span>2020</span></div></div>
     <div class="art"><span class="ic">MCA</span><div><b>Master of Computer Applications</b><span>The Global Open University, Nagaland · 2013–2016</span></div></div>
