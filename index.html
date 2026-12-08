@@ -192,6 +192,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .repo-links a:hover{border-color:var(--pass);color:var(--pass)}
 .repo-note{grid-column:1/-1;font-size:13px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
 @media (max-width:920px){.repos{grid-template-columns:1fr}}
+
+  .impact{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.imp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.imp .k{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.imp .ba{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+.imp .b{color:var(--muted);text-decoration:line-through;font-size:15px}
+.imp .a{font-size:24px;font-weight:700;color:var(--pass);letter-spacing:-.01em}
+.imp p{font-size:13.5px;color:var(--ink2)}
+@media (max-width:920px){.impact{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.impact{grid-template-columns:1fr}}
   
 </style>
 </head>
@@ -240,6 +250,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </div>
 </div>
+
+  <section id="impact"><div class="wrap">
+  <div class="sh"><span class="step">diff</span><h2>Before → after</h2></div>
+  <p class="desc">What changed in my current role, leading a 3-person QA team across Cloud and Embedded, with 2–3 releases a month.</p>
+  <div class="impact">
+    <div class="imp"><div class="k">full regression</div><div class="ba"><span class="b">~3 days</span><span class="a">30–40 min</span></div><p>Manual regression replaced by Python + Playwright automation in CI/CD.</p></div>
+    <div class="imp"><div class="k">automated tests</div><div class="ba"><span class="b">manual</span><span class="a">4,445</span></div><p>About 50% of regression now automated, and growing module by module.</p></div>
+    <div class="imp"><div class="k">test design per feature</div><div class="ba"><span class="b">2–3 days</span><span class="a">minutes</span></div><p>AI drafts the suite from requirements; a tester reviews every case.</p></div>
+    <div class="imp"><div class="k">who can run automation</div><div class="ba"><span class="b">CI only</span><span class="a">self-service</span></div><p>Self-service runner UI with environments, test selection and run history.</p></div>
+    <div class="imp"><div class="k">release notes</div><div class="ba"><span class="b">~30 min</span><span class="a">5–10 min</span></div><p>AI drafts customer changelogs from the release tracker; reviewed before publishing.</p></div>
+    <div class="imp"><div class="k">security testing</div><div class="ba"><span class="b">ad hoc</span><span class="a">every release</span></div><p>OWASP ZAP scans and audit-fix validation are part of release readiness.</p></div>
+  </div>
+</div></section>
 
 <section id="summary"><div class="wrap">
   <div class="sh"><span class="step">01 · checkout</span><h2>Run summary</h2></div>
@@ -387,14 +410,14 @@ const releases=[
  {v:"v5",r:"Technical Support Associate",co:"Compass BPO (now Aditya Birla Minacs)",d:"Jun 2013 – Apr 2014",s:"pass",x:"First-level technical support and troubleshooting. Where the habit of finding root causes started.",t:["Support"]}
 ];
 const suites=[
- {f:"ai",t:"AI-assisted test design",s:"Test design in hours instead of days, without trusting AI blindly.",
+ {f:"ai",t:"AI-assisted test design",s:"Test design from 2–3 days to minutes per feature, without trusting AI blindly.",
   p:"Test design for complex networking features took days per feature, and coverage depended on who wrote the cases.",
   a:["Fed requirements, user stories and screens to an AI model (Claude) to draft structured suites: functional, negative, boundary, role-based and end-to-end.","Made review mandatory: testers challenge, correct and extend every draft against a coverage checklist.","Shared prompt templates so the whole team gets consistent output."],
-  r:"First drafts arrive in hours. Reviews regularly catch cases that look right but test the wrong thing, which is why the review step stays."},
+  r:"Test design per feature went from 2–3 days to minutes for the AI draft, plus a human review. Reviews regularly catch cases that look right but test the wrong thing, which is why the review step stays."},
  {f:"auto",t:"Self-service automation test runner",s:"A web UI so anyone on the team can run automation, no terminal needed.",
-  p:"The automation suite only ran from a terminal, so manual testers and seniors couldn't run it on demand across environments.",
+  p:"Automation only ran through CI pipelines, so manual testers and seniors couldn't run chosen tests on demand against the environment they needed.",
   a:["Designed a runner UI: login, environment picker, test folders with case counts, full descriptions and a required 'Run by' field.","Admin role to manage environment files, stored encrypted.","Detects new code pushes, shows what changed, and collects CI HTML reports and logs into one run history."],
-  r:"Regression runs became self-service for the team, with a record of who ran what, where and when."},
+  r:"From CI-only to self-service: many people across the team now run automation themselves, with a record of who ran what, where and when."},
  {f:"sec",t:"Debugging a Wi-Fi authentication flow",s:"Hotspot 2.0 / Passpoint on FreeRADIUS, and a security gap found on the way.",
   p:"A Passpoint (EAP-TTLS) login flow wasn't creating user sessions. The cause was spread across a RADIUS server, a web service, a SOAP daemon and several datastores.",
   a:["Built an isolated, parallel RADIUS test environment so changes could be tested without touching production.","Traced the flow with debug logs and fixed three integration defects: response format, a config naming mismatch and a missing parameter.","While tracing, found a configuration gap that let a set of users skip credential verification, and raised it."],
@@ -404,17 +427,17 @@ const suites=[
   a:["Introduced OWASP ZAP scanning (spider, AJAX spider, active scan) on staging, with findings shared as a report.","Led validation of security-audit fixes, with simple step-by-step test docs any tester could follow."],
   r:"Security checks are now a repeatable part of release readiness."},
  {f:"auto",t:"Python + Playwright framework",s:"UI and API tests, multi-environment, wired into CI/CD.",
-  p:"Regression was largely manual and slowed every release.",
+  p:"Regression was manual, took about 3 days and slowed every release.",
   a:["Built a modular framework (page objects, fixtures, folder-based suites) for UI and API tests.","Environment-driven config so one suite runs against several environments.","CI/CD integration with HTML reports, logs and a summary email for every run."],
-  r:"Faster, repeatable regression and a base the team extends module by module."},
+  r:"4,445 automated tests covering about 50% of regression. A full regression run dropped from about 3 days to 30–40 minutes."},
  {f:"ai",t:"AI-drafted release notes and QA docs",s:"From tracker release versions to customer-ready changelogs.",
-  p:"Release notes and test summaries took hours at the end of every release.",
+  p:"Release notes and test summaries were written by hand at the end of every release.",
   a:["Connected AI with Jira and Confluence to draft customer-facing changelogs from release versions.","Used the same approach for test documentation and execution summaries, always reviewed before publishing."],
-  r:"Hours saved per release, and more consistent notes for customers."},
+  r:"Release notes now take 5–10 minutes instead of about 30, and read more consistently for customers."},
  {f:"lead",t:"Owning release quality",s:"Quality gates, metrics and the go/no-go call.",
   p:"Release decisions needed a consistent, evidence-based quality signal across Cloud and Embedded QA.",
   a:["Defined QA standards, entry and exit criteria, and quality metrics: coverage, defect trends, release stability.","Introduced risk-based and SFDiPOT-style exploratory testing for high-impact features.","Set up the QA–Dev deployment and validation process to reduce production issues and rollbacks."],
-  r:"Go/no-go decisions based on evidence rather than gut feel."},
+  r:"Evidence-based go/no-go decisions on 2–3 releases a month, across Cloud and Embedded QA."},
  {f:"lead",t:"Building and mentoring QA teams",s:"From SDET lead to managing Cloud and Embedded QA.",
   p:"Teams grow fastest when ownership and learning are explicit.",
   a:["Assign product modules to owners, and review their test design and automation.","Run QA training, test and automation reviews, performance feedback and skill-gap plans.","Guest speaker for engineering students on how AI and technology are changing careers."],
