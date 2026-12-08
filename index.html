@@ -182,6 +182,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .links2 a,.links2 div{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.repos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.repo-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.repo-card .rn{font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.repo-card p{color:var(--ink2);font-size:14.5px}
+.repo-card ul{padding-left:18px;color:var(--ink2);font-size:14px}
+.repo-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.repo-links a{font-family:"IBM Plex Mono",monospace;font-size:12.5px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.repo-links a:hover{border-color:var(--pass);color:var(--pass)}
+.repo-note{grid-column:1/-1;font-size:13px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+@media (max-width:920px){.repos{grid-template-columns:1fr}}
+  
 </style>
 </head>
 <body>
@@ -190,7 +201,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <a href="#run" class="repo"><span class="sl">nagarjuna-hs /</span><b>portfolio</b> <span class="badge b-pass">● passing</span></a>
   <span class="spacer"></span>
   <nav class="toplinks">
-    <a href="#summary">summary</a><a href="#releases">releases</a><a href="#reports">reports</a><a href="#coverage">coverage</a><a href="#deploy">contact</a>
+    <a href="#summary">summary</a><a href="#releases">releases</a><a href="#reports">reports</a><a href="#repos">repos</a><a href="#coverage">coverage</a><a href="#deploy">contact</a>
   </nav>
   <button class="ib" id="theme" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div></header>
@@ -267,6 +278,43 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <button class="on" data-f="all">all</button><button data-f="ai">ai-in-qa</button><button data-f="auto">automation</button><button data-f="sec">network-security</button><button data-f="lead">leadership</button>
   </div>
   <div id="suites"></div>
+</div></section>
+
+  <section id="repos"><div class="wrap">
+  <div class="sh"><span class="step">source</span><h2>Frameworks I've built</h2></div>
+  <p class="desc">Public versions of the frameworks I build for teams: same patterns, written from scratch, running against a demo app. Clone them and run them.</p>
+  <div class="repos">
+    <div class="repo-card">
+      <div class="rn">qa-automation-showcase <span class="badge b-pass">50 tests passing</span></div>
+      <p>Python + Playwright + pytest framework for UI, API and edge-device testing.</p>
+      <ul>
+        <li>Page objects, environment files, JSON test data, folder-based suites</li>
+        <li>Edge devices &amp; AI scenarios with async status polling</li>
+        <li>CI on every push, live HTML report, ZAP security scan and k6 load test</li>
+        <li>AI-assisted test design example: PRD → AI draft → human review</li>
+      </ul>
+      <div class="repo-links">
+        <a href="https://github.com/Nagarjunahs1992/qa-automation-showcase" target="_blank" rel="noopener">GitHub repo ↗</a>
+        <a href="https://nagarjunahs1992.github.io/qa-automation-showcase/" target="_blank" rel="noopener">Live test report ↗</a>
+        <a href="https://github.com/Nagarjunahs1992/qa-automation-showcase/tree/main/ai-test-design" target="_blank" rel="noopener">AI test design ↗</a>
+      </div>
+    </div>
+    <div class="repo-card">
+      <div class="rn">qa-runner-showcase <span class="badge b-info">web app</span></div>
+      <p>A web UI that lets anyone on the team run the automation suite. No terminal needed.</p>
+      <ul>
+        <li>Login with admin / tester roles and a mandatory "Run by" field</li>
+        <li>Environment picker; tests grouped by folder with counts and descriptions</li>
+        <li>Encrypted environment files, live console, run history, HTML reports</li>
+        <li>Shows new commits and changed files; lists CI/CD reports</li>
+      </ul>
+      <div class="repo-links">
+        <a href="https://github.com/Nagarjunahs1992/qa-runner-showcase" target="_blank" rel="noopener">GitHub repo ↗</a>
+        <a href="https://github.com/Nagarjunahs1992/qa-runner-showcase#readme" target="_blank" rel="noopener">Screenshots ↗</a>
+      </div>
+    </div>
+    <p class="repo-note">These are public rebuilds. The frameworks I built for employers stay private, and no employer code or data is used here.</p>
+  </div>
 </div></section>
 
 <section id="coverage"><div class="wrap">
